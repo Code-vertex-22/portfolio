@@ -1,0 +1,52 @@
+{
+  "profile": {
+    "full_name": "Ateeb Asif",
+    "role": "Frontend Developer",
+    "eyebrow": "Frontend development · UI/UX design",
+    "tagline": "Thoughtful design. Clean code. Responsive interfaces.",
+    "hero_intro": "I'm a frontend developer focused on HTML, CSS, JavaScript and Tailwind CSS. I enjoy bringing ideas to life through thoughtful UI/UX design and responsive interfaces, with an interest in AI intelligence.",
+    "about_title": "Focused on the front end. Driven by design.",
+    "about_body": [
+      {
+        "heading": "My focus",
+        "text": "Frontend development is my focus: working with HTML, CSS, JavaScript and Tailwind CSS to turn visual ideas into interfaces."
+      },
+      {
+        "heading": "Design matters",
+        "text": "UI/UX design is part of how I approach the front end. I care about the layout, the visual details and how an interface feels to use."
+      },
+      {
+        "heading": "Growing my craft",
+        "text": "I'm continuing to develop my JavaScript and Tailwind CSS skills while exploring my interest in AI intelligence."
+      }
+    ],
+    "about_highlights": ["HTML & CSS", "JavaScript & Tailwind CSS", "UI/UX Design", "Frontend Development"],
+    "career_goals": "To keep growing as a frontend developer and create interfaces that combine thoughtful design with a clear, usable experience.",
+    "location": "Pakistan",
+    "availability": "Frontend development & UI/UX design",
+    "email": "ateebasif986@gmail.com",
+    "phone": "03246604548",
+    "photo_url": "/images/profile.webp",
+    "github_url": "",
+    "linkedin_url": "",
+    "twitter_url": "",
+    "website_url": "",
+    "meta_title": "Ateeb Asif — Frontend Developer",
+    "meta_description": "Ateeb Asif's frontend portfolio: HTML, CSS, JavaScript, Tailwind CSS, UI/UX design and AI intelligence.",
+    "resume_summary": "Frontend developer focused on HTML, CSS, JavaScript, Tailwind CSS and UI/UX design, with an interest in AI intelligence.",
+    "show_contact_form": true
+  },
+  "skills": [
+    { "id": 1, "category": "Frontend", "name": "HTML", "progress": 95, "level": "", "note": "", "sort_order": 10 },
+    { "id": 2, "category": "Frontend", "name": "CSS", "progress": 93, "level": "", "note": "", "sort_order": 20 },
+    { "id": 3, "category": "Frontend", "name": "JavaScript", "progress": 68, "level": "", "note": "", "sort_order": 30 },
+    { "id": 4, "category": "Frontend", "name": "Tailwind CSS", "progress": 72, "level": "", "note": "", "sort_order": 40 },
+    { "id": 5, "category": "AI", "name": "AI Intelligence", "progress": 0, "level": "", "note": "", "sort_order": 50 },
+    { "id": 6, "category": "Design", "name": "UI/UX Design", "progress": 0, "level": "", "note": "", "sort_order": 60 },
+    { "id": 7, "category": "Frontend", "name": "Frontend Development", "progress": 0, "level": "", "note": "", "sort_order": 70 }
+  ],
+  "projects": [],
+  "experience": [],
+  "education": [],
+  "certifications": []
+}

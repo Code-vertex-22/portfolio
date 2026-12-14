@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/inter-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora";
+  src: url("./assets/fonts/sora-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #edf3ff;
+  --color-ink-soft: #c8d4e8;
+  --color-muted: #9aaac3;
+  --color-line: #24314a;
+  --color-line-strong: #364764;
+  --color-paper: #090f1d;
+  --color-surface: #111c2f;
+  --color-brand: #82aaff;
+  --color-brand-strong: #315fd1;
+  --color-brand-soft: #192c50;
+  --color-sky: #5ecbfa;
+  --color-mint: #34d399;
+  --color-night: #060d1b;
+  --shadow-card: 0 20px 60px -30px rgb(0 0 0 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.025);
+  --shadow-lift: 0 30px 80px -25px rgb(0 0 0 / 0.75), 0 0 45px -25px rgb(49 95 209 / 0.4);
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(60rem 40rem at 82% -12%, rgb(49 95 209 / 0.17), transparent 62%),
+      radial-gradient(46rem 34rem at -10% 18%, rgb(94 203 250 / 0.06), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-display text-ink;
+    letter-spacing: -0.025em;
+  }
+  ::selection { background: #315fd1; color: #ffffff; }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #090f1d; }
+  ::-webkit-scrollbar-thumb { background: #364764; border-radius: 999px; border: 2px solid #090f1d; }
+  ::-webkit-scrollbar-thumb:hover { background: #52698d; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .skip-link { @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-brand-strong px-5 py-3 text-sm font-semibold text-white transition-transform focus:translate-y-0; }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-strong px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300;
+    box-shadow: 0 18px 34px -18px rgb(49 95 209 / 0.7);
+  }
+  .btn-primary:hover { @apply -translate-y-0.5; background-color: #3d6cdf; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-full border border-line-strong bg-surface/80 px-6 py-3.5 text-sm font-semibold text-ink backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:text-brand; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-muted transition-colors hover:bg-brand-soft hover:text-brand; }
+  .card { @apply rounded-3xl border border-line bg-surface shadow-card; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface/80 px-3 py-1.5 text-xs font-medium text-ink-soft; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand; }
+  .label { @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-muted; }
+  .input { @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted/60 focus:border-brand focus:ring-4 focus:ring-brand/10; }
+  .input-error { @apply border-red-400 focus:border-red-400 focus:ring-red-400/10; }
+  .glass { @apply border border-line-strong bg-surface/75 backdrop-blur-xl; }
+  .text-gradient {
+    background: linear-gradient(96deg, #82aaff 0%, #a4c2ff 46%, #5ecbfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(130 170 255 / 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(130 170 255 / 0.09) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+  .bg-dots { background-image: radial-gradient(rgb(130 170 255 / 0.2) 1px, transparent 1px); background-size: 18px 18px; }
+  .hairline { @apply h-px w-full bg-gradient-to-r from-transparent via-line-strong to-transparent; }
+  .prose-portfolio p { @apply text-[15px] leading-relaxed text-muted; }
+  .prose-portfolio p + p { @apply mt-3; }
+}
+
+@layer utilities {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .marquee-track { animation: marquee 46s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .animate-float-slow { animation: floaty 9s ease-in-out infinite; }
+  .animate-float-slower { animation: floaty 12s ease-in-out infinite reverse; }
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.skeleton { position: relative; overflow: hidden; background: #192740; }
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track, .animate-float-slow, .animate-float-slower { animation: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
