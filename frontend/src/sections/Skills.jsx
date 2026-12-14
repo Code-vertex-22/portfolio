@@ -54,7 +54,7 @@ export default function Skills({ skills }) {
     <section id="skills" className="relative py-20 sm:py-24">
       <div className="container-page">
         <SectionHeading index="02" label="Skills" title="My frontend toolkit." description="The technologies and creative skills I work with." />
-        <Reveal delay={80}><p className="mt-5 inline-flex items-center gap-2 text-xs text-muted"><Info className="h-4 w-4 text-brand" />Percentages reflect my own assessment</p></Reveal>
+        {skills.some((skill) => skill.progress > 0) && <Reveal delay={80}><p className="mt-5 inline-flex items-center gap-2 text-xs text-muted"><Info className="h-4 w-4 text-brand" />Percentages reflect my own assessment</p></Reveal>}
         <Reveal delay={120}>
           <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter skills by category">
             {filters.map(({ category, label, count }) => (
